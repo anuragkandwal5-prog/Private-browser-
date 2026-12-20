@@ -9,7 +9,8 @@ import yt_dlp
 from bs4 import BeautifulSoup
 from flask import Flask, Response, jsonify, render_template, request, stream_with_context
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="statis", static_url_path="/static")
+
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", os.urandom(24))
 
 MAX_PROXY_BYTES = int(os.environ.get("MAX_PROXY_MB", "250")) * 1024 * 1024
