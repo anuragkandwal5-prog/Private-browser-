@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Aura Personal Browser</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="app" class="browser-shell">
+    <header class="top-bar" id="topBar">
+      <div class="incognito-badge" id="incognitoBadge" hidden>Private</div>
+      <form id="addressForm" class="address-form" autocomplete="off">
+        <span class="security-icon" id="securityIcon" title="Connection Status">&#128274;</span>
+        <input
+          type="text"
+          id="urlInput"
+          class="url-input"
+          placeholder="Search or enter website URL"
+          aria-label="Address bar"
+          spellcheck="false"
+        >
+        <button type="button" id="clearUrlBtn" class="icon-btn small" title="Clear" hidden>&times;</button>
+        <button type="button" id="reloadBtn" class="icon-btn" title="Refresh">&#8635;</button>
+      </form>
+      <button type="button" id="mediaDetectBtn" class="media-pill" title="Detect Media">
+        <span class="media-dot" id="mediaDot"></span>
+        <span>Media</span>
+        <span id="mediaCountBadge" class="badge-count" hidden>0</span>
+      </button>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="pageProgress"></div>
+    </div>
+
+    <main class="viewport-area" id="viewportArea">
+      <section class="home-dashboard" id="homeDashboard">
+        <div class="brand-header">
+          <h1>Aura Browser</h1>
+          <p class="subtitle">Lightweight &bull; Private &bull; Smart Media Detection</p>
+        </div>
+
+        <div class="quick-links-grid" id="quickLinksGrid"></div>
+
+        <div class="direct-media-box">
+          <h3>Smart Media &amp; Stream Analyzer</h3>
+          <p>Paste any supported webpage URL, direct <code>.mp4</code>/<code>.webm</code> link, or <code>.m3u8</code>/<code>.mpd</code> manifest to inspect downloadable streams.</p>
+          <div class="media-scan-row">
+            <input type="url" id="directMediaInput" placeholder="https://example.com/video.mp4 or webpage URL">
+            <button type="button" id="scanMediaDirectBtn" class="primary-btn">Scan</button>
+          </div>
+        </div>
+      </section>
+
+      <iframe
+        id="webFrame"
+        class="web-frame"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+        hidden
+      ></iframe>
+
+      <article class="reader-view" id="readerView" hidden>
+        <div class="reader-header">
+          <button type="button" id="closeReaderBtn" class="secondary-btn">Exit Reader</button>
+          <div class="font-controls">
+            <button type="button" id="fontDecBtn" class="icon-btn">A-</button>
+            <button type="button" id="fontIncBtn" class="icon-btn">A+</button>
+          </div>
+        </div>
+        <h2 id="readerTitle"></h2>
+        <div id="readerBody" class="reader-body"></div>
+      </article>
+    </main>
+
+    <button type="button" id="exitFullscreenBtn" class="exit-fs-btn" hidden>Exit Fullscreen</button>
+
+    <nav class="bottom-bar" id="bottomBar" aria-label="Browser navigation">
+      <button type="button" id="backBtn" class="nav-btn" title="Back" disabled>&#9664;</button>
+      <button type="button" id="forwardBtn" class="nav-btn" title="Forward" disabled>&#9654;</button>
+      <button type="button" id="homeBtn" class="nav-btn" title="Home">&#8962;</button>
+      <button type="button" id="tabsBtn" class="nav-btn" title="Tabs">
+        <span class="tab-counter" id="tabCounter">1</span>
+      </button>
+      <button type="button" id="menuBtn" class="nav-btn" title="Menu">&#9776;</button>
+    </nav>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="bottom-drawer" id="bottomDrawer" hidden>
+      <div class="drawer-header">
+        <h3 id="drawerTitle">Menu</h3>
+        <button type="button" id="closeDrawerBtn" class="icon-btn">&times;</button>
+      </div>
+      <div class="drawer-content" id="drawerContent"></div>
+    </aside>
+  </div>
+
+  <script src="/static/js/browser.js"></script>
+</body>
+</html>
